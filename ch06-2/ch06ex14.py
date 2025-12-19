@@ -1,0 +1,58 @@
+from openai import OpenAI
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+prompt = """
+당신은 문제 해결 전문가입니다.
+Tree-of-Thoughts 방식을 사용해 다음 문제를 해결하시오.
+
+문제: '학생들이 매일 AI 공부 습관을 유지하도록 돕는 앱 기능을 기획하라.'
+
+규칙:
+1단계(사고 생성): 서로 다른 관점에서 3개의 아이디어를 생성하라.
+2단계(평가): 생성된 3개의 아이디어를 명확성, 실행 가능성, 차별성 기준으로 평가하라.
+3단계(선택): 가장 높은 점수를 받은 아이디어 1개를 최종 선택하고, 선택 이유를 설명하라.
+
+출력 형식:
+[Thoughts]
+1) ...
+2) ...
+3) ...
+
+[Evaluation]
+- 아이디어별 점수표(명확성/실행 가능성/차별성)
+- 간단 평가 요약
+
+[Best Choice]
+- 선택된 아이디어:
+- 선택 이유:
+"""
+
+prompt2 = """
+다음 문제를 Tree-of-Thoughts로 해결하시오.
+
+문제: 'AI 학습 초보자를 2주 만에 성장시키는 온라인 코스를 설계하라.'
+
+규칙:
+1) 서로 다른 관점(교육심리, 콘텐츠 구성, 동기부여 전략)에서 3개의 기획안을 생성.
+2) 각 기획안을 10점 만점으로 평가.
+3) 최고 점수 기획안을 선택.
+4) 선택된 기획안을 5단계 커리큘럼 형태로 재구성.
+
+출력 구조:
+[Thoughts]
+[Evaluation]
+[Selected]
+[Curriculum]
+"""
+
+
+resp = client.chat.completions.create(
+    model="gpt-4o-mini",
+    messages=[{"role":"user","content":prompt2}]
+)
+
+print(resp.choices[0].message.content)

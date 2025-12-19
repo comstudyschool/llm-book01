@@ -1,0 +1,3 @@
+# my_utils.py
+def greet(name):
+    return f"Hello, {name}"

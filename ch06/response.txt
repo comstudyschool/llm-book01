@@ -1,0 +1,17 @@
+학생들의 평균 점수를 계산하는 Python 함수를 아래와 같이 작성할 수 있습니다.
+
+```python
+def calculate_average(scores):
+    if not scores:  # 리스트가 비어 있는 경우
+        return 0.0
+    
+    average = sum(scores) / len(scores)
+    return round(average, 2)  # 소수점 둘째 자리까지 반올림
+
+# 사용 예시
+scores = [85, 90, 78, 92, 88]
+average_score = calculate_average(scores)
+print(f"학생들의 평균 점수: {average_score}")
+```
+
+이 함수는 주어진 숫자 리스트의 합계를 구하고, 리스트의 길이로 나누어 평균을 계산한 후, `round()` 함수를 사용하여 소수점 둘째 자리까지 반올림합니다. 리스트가 비어 있는 경우에는 0.0을 반환하도록 처리했습니다.
